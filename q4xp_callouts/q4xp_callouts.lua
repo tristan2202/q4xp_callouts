@@ -1,5 +1,5 @@
 -- FlyJSim Q4XP (Dash 8 Q400): pilot monitoring callouts and cabin announcements
--- Version 1.0. For X-Plane 12 and FlyWithLua NG+ 2.9 or newer.
+-- Version 1.1. For X-Plane 12 and FlyWithLua NG+ 2.9 or newer.
 -- Copyright (c) 2026 Thorbjoern Schoenbeck. Free for non-commercial use.
 --
 -- It only reads values from the aircraft. The one command it can send is the optional
@@ -33,6 +33,8 @@ local VOICE_BY_LIVERY = {
     ["airberlin"] = "german", ["austrian"] = "german", ["eurowings"] = "german",
     ["wideroe"] = "scandinavian", ["icelandair"] = "scandinavian",
     ["flybe"] = "british", ["british european"] = "british",
+    ["alaska"] = "american", ["horizon"] = "american", ["jazz"] = "american", ["air canada"] = "american",
+    ["porter"] = "american", ["encore"] = "american", ["westjet"] = "american", ["united"] = "american",
 }
 local AFTER_TAKEOFF_S  = 75          -- time after liftoff for "stay seated"
 local DEVIATION_REPEAT_S = 30        -- the same deviation call at most once in this time
@@ -751,9 +753,9 @@ local function cabin_calls(v)
             say("boarding_complete")
             if once("pa_welcome") then announce("pa_welcome") end
         end
-        -- no loading used: welcome when the cabin doors close
-        if done.was_open and not v.cabin_open and once("pa_welcome") then announce("pa_welcome") end
-        if done.was_open and not v.cabin_open and once("pa_arm") then announce("pa_arm_doors") end
+        -- no loading used: welcome when the doors are closed and the beacon is on
+        if done.was_open and not v.cabin_open and (done.boarded or v.beacon) and once("pa_welcome") then announce("pa_welcome") end
+        if done.was_open and not v.cabin_open and (done.boarded or v.beacon) and once("pa_arm") then announce("pa_arm_doors") end
         if done.demo_ok and not v.any_open and (v.beacon or v.gs > 3) and once("pa_demo") then announce("pa_safety_demo") end
         if done.pa_demo and v.lineup and once("pa_seats_to") then announce("pa_seats_takeoff") end
     elseif phase == "air" then
@@ -1060,4 +1062,4 @@ else
 end
 
 do_every_frame("q4xp_callouts_frame()")
-logMsg("Q4XP callouts 1.0 loaded")
+logMsg("Q4XP callouts 1.1 loaded")

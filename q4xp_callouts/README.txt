@@ -1,4 +1,4 @@
-Q4XP Crew Callouts 1.0 for the FlyJSim Q4XP / Dash 8 Q400 (X-Plane 12)
+Q4XP Crew Callouts 1.1 for the FlyJSim Q4XP / Dash 8 Q400 (X-Plane 12)
 By Thorbjoern Schoenbeck (tristan2202 on X-Plane.org)
 For flight simulation only. Free for non-commercial use, see LICENSE.txt.
 
@@ -74,19 +74,26 @@ Put your own WAV files, with the same file names, into a new folder, such as
 The file names are the ones in voices/british.
 VOICE_BY_LIVERY in the script links words in the livery folder name to a voice folder.
 Clips that a voice does not have are taken from the British set.
-British and German crews are included. Both speak English. The German crew flies with
-the Airberlin, Austrian and Eurowings liveries; all others use the British crew. You
-can also choose a crew in the settings.
+British, German and North American crews are included. All speak English.
+- German: Airberlin, Austrian and Eurowings liveries
+- North American: Alaska, Horizon, Jazz, Air Canada, Porter, WestJet Encore and United
+- British: all others
+You can also choose a crew in the settings.
 
 PROBLEMS
 Search for "Q4XP callouts" in X-Plane's Log.txt. Each call is listed there.
-"Q4XP callouts 1.0 loaded" means that the script is running.
+"Q4XP callouts 1.1 loaded" means that the script is running.
 
 KNOWN LIMITS
 - V1 and VR match the aircraft's own speeds in all 17 test readings (19.5 to 29 t, up to
   5,400 ft, 1 to 49 C). In other conditions they are an estimate. Extra speed for icing is not included.
 - The transition altitude is a general value, not the one of the airport.
 - The calls follow published Q400 procedures where possible. Airlines differ.
+
+CHANGES
+1.1  North American crew. "Welcome" and "Arm doors" no longer come too early when the
+     doors are closed and opened again before boarding.
+1.0  First release
 
 CREDITS
 - Voices: AI-generated with ElevenLabs. They are not real crew members.
